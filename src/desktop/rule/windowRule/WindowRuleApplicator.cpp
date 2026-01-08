@@ -71,6 +71,9 @@ std::unordered_set<CWindowRuleEffectContainer::storageType> CWindowRuleApplicato
     UNSET(activeBorderColor)
     UNSET(inactiveBorderColor)
 
+    Log::logger->log(Log::DEBUG, "resetProps: activeBorderColor.second={}, props={}, hasValue={}",
+                     m_activeBorderColor.second, props, m_activeBorderColor.first.hasValue());
+
 #undef UNSET
 
     if (prio == Types::PRIORITY_WINDOW_RULE) {
