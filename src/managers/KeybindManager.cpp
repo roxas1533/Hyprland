@@ -2725,6 +2725,7 @@ SDispatchResult CKeybindManager::pinActive(std::string args) {
     PWINDOW->m_workspace = PMONITOR->m_activeWorkspace;
 
     PWINDOW->m_ruleApplicator->propertiesChanged(Desktop::Rule::RULE_PROP_PINNED);
+    PWINDOW->updateDecorationValues();
 
     const auto PWORKSPACE = PWINDOW->m_workspace;
 
