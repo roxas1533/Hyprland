@@ -71,9 +71,6 @@ std::unordered_set<CWindowRuleEffectContainer::storageType> CWindowRuleApplicato
     UNSET(activeBorderColor)
     UNSET(inactiveBorderColor)
 
-    Log::logger->log(Log::DEBUG, "resetProps: activeBorderColor.second={}, props={}, hasValue={}",
-                     m_activeBorderColor.second, props, m_activeBorderColor.first.hasValue());
-
 #undef UNSET
 
     if (prio == Types::PRIORITY_WINDOW_RULE) {
@@ -162,6 +159,8 @@ CWindowRuleApplicator::SRuleResult CWindowRuleApplicator::applyDynamicRule(const
                             Types::COverridableVar(CGradientValueData(CHyprColor(configStringToInt(colorsAndAngles[0]).value_or(0))), Types::PRIORITY_WINDOW_RULE);
                         m_inactiveBorderColor.first =
                             Types::COverridableVar(CGradientValueData(CHyprColor(configStringToInt(colorsAndAngles[1]).value_or(0))), Types::PRIORITY_WINDOW_RULE);
+                        m_activeBorderColor.second   = rule->getPropertiesMask();
+                        m_inactiveBorderColor.second = rule->getPropertiesMask();
                         break;
                     }
 
